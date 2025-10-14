@@ -1,7 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import Stats from 'three/examples/jsm/libs/stats.module.js';
 import { World } from './world';
+import { createUI } from './ui';
 
+
+const stats = new Stats();
+document.body.append(stats.dom);
 
 //renderer setup
 const renderer = new THREE.WebGLRenderer();
@@ -47,6 +52,7 @@ function animate(){
 
     requestAnimationFrame(animate);
     renderer.render(scene, camera);
+    stats.update();
 }
 
 window.addEventListener('resize', () => {
@@ -56,4 +62,5 @@ window.addEventListener('resize', () => {
 })
 
 setUpLights();
+createUI(world);
 animate();
